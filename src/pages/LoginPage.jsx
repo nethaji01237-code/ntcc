@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FaTruck, FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
+import logo from '../assets/logo.jpg';
 import './LoginPage.css';
 
 export default function LoginPage() {
@@ -41,14 +42,9 @@ export default function LoginPage() {
 
     return (
         <div className="login-page">
-            <div className="login-bg-glow"></div>
-            <div className="login-grid"></div>
-
             <div className="login-card">
                 <div className="login-header">
-                
-                    <h1>NTC</h1>
-                    <p className="login-tagline">Nethaji Transport Corporation</p>
+                    <img src={logo} alt="Nethaji Transport Corporation Logo" className="login-logo" />
                 </div>
 
                 <form className="login-form" onSubmit={handleSubmit}>

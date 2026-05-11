@@ -1,52 +1,24 @@
-/* =========================================
-   Login Page — Premium Light, Minimal
-   Google-style sign-in
-   ========================================= */
-
 .login-page {
     position: fixed;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f8f9fa;
+    background: var(--bg);
     overflow: auto;
     padding: 20px;
-}
-
-/* Subtle grid */
-.login-grid {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image:
-        linear-gradient(rgba(26, 115, 232, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26, 115, 232, 0.02) 1px, transparent 1px);
-    background-size: 48px 48px;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.login-bg-glow {
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(26, 115, 232, 0.04) 0%, transparent 70%);
-    top: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    pointer-events: none;
-    z-index: 1;
 }
 
 .login-card {
     position: relative;
     width: 100%;
-    max-width: 380px;
+    max-width: 400px;
     z-index: 2;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 32px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.025);
     animation: cardFadeIn 0.4s ease-out;
 }
 
@@ -55,7 +27,6 @@
         opacity: 0;
         transform: translateY(16px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -64,28 +35,15 @@
 
 .login-header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
 }
 
-.login-header h1 {
-    font-family: 'Google Sans', 'Inter', sans-serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: #202124;
-    margin: 0;
-    letter-spacing: 3px;
+.login-logo {
+    max-width: 180px;
+    height: auto;
 }
 
-.login-tagline {
-    color: #5f6368;
-    font-size: 13px;
-    margin: 8px 0 0;
-    letter-spacing: 1.5px;
-    font-weight: 400;
-    font-family: 'Google Sans', 'Inter', sans-serif;
-}
-
-/* Form — clean, no card */
+/* Form */
 .login-form {
     background: transparent;
     border: none;
@@ -95,40 +53,38 @@
 }
 
 .login-form h2 {
-    color: #202124;
-    font-family: 'Google Sans', 'Inter', sans-serif;
+    color: var(--text-primary);
     font-weight: 600;
     font-size: 20px;
-    margin: 0 0 28px;
+    margin: 0 0 24px;
     text-align: center;
 }
 
 .login-error {
-    background: #fce8e6;
-    color: #d93025;
+    background: var(--red-soft);
+    color: var(--red);
     padding: 10px 14px;
     border-radius: 8px;
-    font-family: 'Google Sans', 'Inter', sans-serif;
     font-weight: 500;
     font-size: 13px;
     margin-bottom: 16px;
     display: flex;
     align-items: center;
     gap: 8px;
-    border-left: 3px solid #d93025;
+    border-left: 3px solid var(--red);
 }
 
 .input-group {
     position: relative;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .input-icon {
     position: absolute;
-    left: 0;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: #80868b;
+    color: var(--text-muted);
     font-size: 14px;
     pointer-events: none;
     transition: color 0.2s;
@@ -136,78 +92,76 @@
 
 .input-group input {
     width: 100%;
-    padding: 14px 14px 14px 28px;
-    background: transparent;
-    border: none;
-    border-bottom: 2px solid #e8eaed;
-    border-radius: 0;
-    color: #202124;
-    font-family: 'Google Sans', 'Inter', sans-serif;
+    padding: 12px 14px 12px 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
     font-weight: 400;
-    font-size: 15px;
+    font-size: 14px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: all 0.2s;
     box-sizing: border-box;
 }
 
 .input-group input:focus {
-    border-bottom-color: #1a73e8;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-glow);
 }
 
 .input-group input:focus~.input-icon,
 .input-group:focus-within .input-icon {
-    color: #1a73e8;
+    color: var(--primary);
 }
 
 .input-group input::placeholder {
-    color: #80868b;
+    color: var(--text-hint);
 }
 
 .toggle-pass {
     position: absolute;
-    right: 0;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
     background: none;
     border: none;
-    color: #80868b;
+    color: var(--text-muted);
     cursor: pointer;
     padding: 4px;
-    font-size: 16px;
+    font-size: 14px;
     display: flex;
     transition: color 0.2s;
 }
 
 .toggle-pass:hover {
-    color: #1a73e8;
+    color: var(--primary);
 }
 
 .login-submit {
     width: 100%;
-    padding: 14px;
-    background: #1a73e8;
+    padding: 12px;
+    background: var(--primary);
     border: none;
     border-radius: 8px;
     color: #fff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
-    font-family: 'Google Sans', 'Inter', sans-serif;
     cursor: pointer;
     transition: all 0.2s;
-    margin-top: 16px;
+    margin-top: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    min-height: 44px;
 }
 
 .login-submit:hover:not(:disabled) {
-    background: #1557b0;
-    box-shadow: 0 1px 6px rgba(26, 115, 232, 0.25);
+    background: var(--primary-hover);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
 }
 
 .login-submit:active:not(:disabled) {
-    background: #174ea6;
+    background: var(--primary-light);
 }
 
 .login-submit:disabled {
@@ -216,8 +170,8 @@
 }
 
 .btn-spinner {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border: 2px solid rgba(255, 255, 255, 0.3);
     border-top-color: #fff;
     border-radius: 50%;
@@ -232,37 +186,36 @@
 
 .login-switch {
     text-align: center;
-    margin-top: 28px;
+    margin-top: 24px;
 }
 
 .login-switch p {
-    color: #5f6368;
-    font-size: 14px;
+    color: var(--text-secondary);
+    font-size: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    font-family: 'Google Sans', 'Inter', sans-serif;
 }
 
 .login-switch button {
     background: none;
     border: none;
-    color: #1a73e8;
+    color: var(--primary);
     font-weight: 600;
     cursor: pointer;
-    font-size: 14px;
-    font-family: 'Google Sans', 'Inter', sans-serif;
+    font-size: 13px;
     padding: 0;
     transition: color 0.15s;
 }
 
 .login-switch button:hover {
-    color: #1557b0;
+    color: var(--primary-light);
+    text-decoration: underline;
 }
 
 @media (max-width: 480px) {
-    .login-header h1 {
-        font-size: 30px;
+    .login-card {
+        padding: 32px 24px;
     }
 }

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 *,
 *::before,
@@ -9,41 +9,41 @@
 }
 
 :root {
-  /* Primary palette */
-  --blue: #1a73e8;
-  --blue-hover: #1557b0;
-  --blue-light: #4285f4;
-  --blue-soft: #e8f0fe;
-  --blue-glow: rgba(26, 115, 232, 0.10);
+  /* Primary palette - Minimal Dark Slate */
+  --primary: #0f172a;
+  --primary-hover: #1e293b;
+  --primary-light: #334155;
+  --primary-soft: #f1f5f9;
+  --primary-glow: rgba(15, 23, 42, 0.05);
 
   /* Semantic */
-  --green: #1e8e3e;
-  --green-soft: #e6f4ea;
-  --amber: #e8710a;
-  --amber-soft: #fef7e0;
-  --red: #d93025;
-  --red-soft: #fce8e6;
+  --green: #10b981;
+  --green-soft: #ecfdf5;
+  --amber: #f59e0b;
+  --amber-soft: #fffbeb;
+  --red: #ef4444;
+  --red-soft: #fef2f2;
+  --blue: #3b82f6;
 
   /* Surfaces */
-  --bg: #f8f9fa;
+  --bg: #f9fafb;
   --surface: #ffffff;
-  --surface-hover: #f1f3f4;
-  --border: #dadce0;
-  --border-light: #e8eaed;
+  --surface-hover: #f3f4f6;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
 
   /* Typography */
-  --text-primary: #202124;
-  --text-secondary: #5f6368;
-  --text-muted: #80868b;
-  --text-hint: #9aa0a6;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --text-hint: #d1d5db;
 
   /* Font families */
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Outfit', 'Inter', -apple-system, sans-serif;
-  --font-mono: 'Roboto Mono', 'SF Mono', 'Fira Code', monospace;
+  --font-mono: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
 
   font-family: var(--font-primary);
-  font-size: 16px;
+  font-size: 14px; /* Slightly smaller for a tighter, premium feel */
   line-height: 1.5;
   color: var(--text-primary);
   background: var(--bg);
@@ -76,19 +76,19 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text-secondary);
   gap: 16px;
   z-index: 9999;
 }
 
 .loading-screen .spinner {
-  width: 36px;
-  height: 36px;
-  border: 3px solid var(--blue-soft);
-  border-top-color: var(--blue);
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
   border-radius: 50%;
-  animation: globalSpin 0.7s linear infinite;
+  animation: globalSpin 0.8s linear infinite;
 }
 
 @keyframes globalSpin {
@@ -100,6 +100,7 @@ body {
 /* Scrollbar — minimal */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -107,40 +108,40 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.20);
+  background: rgba(0, 0, 0, 0.15);
 }
 
 /* Selection */
 ::selection {
-  background: rgba(26, 115, 232, 0.15);
+  background: rgba(15, 23, 42, 0.1);
   color: var(--text-primary);
 }
 
 /* Focus visible */
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 /* Links */
 a {
-  color: var(--blue);
+  color: var(--primary);
   text-decoration: none;
   transition: color 0.15s;
 }
 
 a:hover {
-  color: var(--blue-hover);
+  color: var(--primary-light);
 }
 
 /* Responsive text */
 @media (max-width: 480px) {
   :root {
-    font-size: 15px;
+    font-size: 14px;
   }
 }

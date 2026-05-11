@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FaHome, FaPlusCircle, FaSignOutAlt, FaUser, FaChartBar, FaEdit } from 'react-icons/fa';
+import logo from '../assets/logo.jpg';
 import './DashboardLayout.css';
 
 export default function DashboardLayout() {
@@ -54,7 +55,7 @@ export default function DashboardLayout() {
         <div className="dashboard-layout">
             <header className={`dashboard-header ${scrolled ? 'scrolled' : ''}`}>
                 <div className="header-brand" onClick={handleBrandClick}>
-                    <h1>N<span className="brand-accent">T</span>C</h1>
+                    <img src={logo} alt="Nethaji Transport Corporation Logo" className="header-logo" />
                 </div>
 
                 {/* Desktop Navigation */}

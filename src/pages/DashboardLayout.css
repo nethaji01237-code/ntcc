@@ -4,7 +4,7 @@
 
 .dashboard-layout {
     min-height: 100vh;
-    background: var(--bg, #f8f9fa);
+    background: var(--bg);
 }
 
 /* ── Top Header ───────────────────────────── */
@@ -14,8 +14,8 @@
     justify-content: space-between;
     padding: 0 28px;
     height: 64px;
-    background: var(--surface, #ffffff);
-    border-bottom: 1px solid var(--border, #dadce0);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -23,7 +23,7 @@
 }
 
 .dashboard-header.scrolled {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 /* ── Brand ────────────────────────────────── */
@@ -31,7 +31,6 @@
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 2px;
     user-select: none;
 }
 
@@ -39,24 +38,16 @@
     opacity: 0.85;
 }
 
-.header-brand h1 {
-    font-family: var(--font-display, 'Outfit', sans-serif);
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--text-primary, #202124);
-    letter-spacing: -0.5px;
-    margin: 0;
+.header-logo {
+    height: 32px;
+    width: auto;
 }
 
-.brand-accent {
-    color: var(--blue, #1a73e8);
-}
-
-/* ── Desktop Nav — tab style ──────────────── */
+/* ── Desktop Nav — minimal style ──────────── */
 .header-nav {
     display: flex;
     align-items: center;
-    gap: 0;
+    gap: 8px;
     height: 100%;
 }
 
@@ -64,26 +55,23 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 0 24px;
-    height: 100%;
+    padding: 8px 16px;
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-secondary, #5f6368);
-    transition: color 0.15s, background 0.15s;
-    position: relative;
-    border-bottom: 3px solid transparent;
-    box-sizing: border-box;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    transition: all 0.15s;
 }
 
 .header-nav-item:hover {
-    color: var(--blue, #1a73e8);
-    background: var(--surface-hover, #f1f3f4);
+    color: var(--primary);
+    background: var(--surface-hover);
 }
 
 .header-nav-item.active {
-    color: var(--blue, #1a73e8);
-    border-bottom-color: var(--blue, #1a73e8);
+    color: var(--primary);
+    background: var(--primary-soft);
     font-weight: 600;
 }
 
@@ -109,13 +97,13 @@
 }
 
 .user-menu-trigger:hover {
-    background: var(--surface-hover, #f1f3f4);
+    background: var(--surface-hover);
 }
 
 .user-avatar {
     width: 36px;
     height: 36px;
-    background: var(--blue, #1a73e8);
+    background: var(--primary);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -130,7 +118,7 @@
 .user-name {
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-primary, #202124);
+    color: var(--text-primary);
 }
 
 /* ── User Dropdown ────────────────────────── */
@@ -139,10 +127,10 @@
     top: calc(100% + 10px);
     right: 0;
     min-width: 280px;
-    background: var(--surface, #ffffff);
-    border: 1px solid var(--border, #dadce0);
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     z-index: 1000;
     animation: dropdownReveal 0.18s ease;
@@ -170,7 +158,7 @@
 .user-dropdown-avatar {
     width: 44px;
     height: 44px;
-    background: var(--blue, #1a73e8);
+    background: var(--primary);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -188,7 +176,7 @@
 
 .user-dropdown-email {
     font-size: 13px;
-    color: var(--text-primary, #202124);
+    color: var(--text-primary);
     font-weight: 500;
     word-break: break-all;
     line-height: 1.4;
@@ -196,7 +184,7 @@
 
 .user-dropdown-divider {
     height: 1px;
-    background: var(--border-light, #e8eaed);
+    background: var(--border-light);
     margin: 0;
 }
 
@@ -211,22 +199,23 @@
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
-    color: var(--text-secondary, #5f6368);
+    color: var(--text-secondary);
     transition: background 0.12s;
     text-align: left;
-    font-family: var(--font-primary, 'Inter', sans-serif);
+    font-family: inherit;
 }
 
 .user-dropdown-item:hover {
-    background: var(--surface-hover, #f1f3f4);
+    background: var(--surface-hover);
+    color: var(--text-primary);
 }
 
 .user-dropdown-item.logout-item {
-    color: var(--red, #d93025);
+    color: var(--red);
 }
 
 .user-dropdown-item.logout-item:hover {
-    background: var(--red-soft, #fce8e6);
+    background: var(--red-soft);
 }
 
 /* ── Dashboard Content ────────────────────── */
@@ -241,8 +230,8 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: var(--surface, #ffffff);
-    border-top: 1px solid var(--border, #dadce0);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
     padding: 8px 16px calc(env(safe-area-inset-bottom, 8px) + 8px);
     justify-content: space-around;
     z-index: 99;
@@ -255,11 +244,11 @@
     gap: 4px;
     padding: 8px 24px;
     text-decoration: none;
-    color: var(--text-secondary, #5f6368);
+    color: var(--text-secondary);
     font-size: 11px;
     font-weight: 500;
     transition: color 0.15s;
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
 .mobile-nav-item svg {
@@ -267,14 +256,14 @@
 }
 
 .mobile-nav-item.active {
-    color: var(--blue, #1a73e8);
-    background: var(--blue-soft, #e8f0fe);
+    color: var(--primary);
+    background: var(--primary-soft);
     font-weight: 600;
 }
 
 .mobile-nav-item:hover:not(.active) {
-    color: var(--blue, #1a73e8);
-    background: var(--surface-hover, #f1f3f4);
+    color: var(--primary);
+    background: var(--surface-hover);
 }
 
 /* ── Responsive ───────────────────────────── */
@@ -310,13 +299,7 @@
         height: 56px;
     }
 
-    .header-brand h1 {
-        font-size: 20px;
-    }
-}
-
-@media (max-width: 600px) {
-    .floating-add-btn {
-        bottom: 88px;
+    .header-logo {
+        height: 24px;
     }
 }

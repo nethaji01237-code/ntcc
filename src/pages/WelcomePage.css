@@ -1,303 +1,71 @@
-/* =========================================
-   Welcome Page — Premium Light
-   Google-style splash
-   ========================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-
 .welcome-page {
     position: relative;
     width: 100%;
     min-height: 100vh;
     overflow: hidden;
     cursor: pointer;
-    font-family: 'Playfair Display', serif;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Light background */
-.welcome-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #f8f9fa;
-    z-index: 1;
-}
-
-/* Subtle grid */
-.welcome-grid {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image:
-        linear-gradient(rgba(26, 115, 232, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26, 115, 232, 0.025) 1px, transparent 1px);
-    background-size: 48px 48px;
-    z-index: 2;
-}
-
-/* Main content */
 .welcome-content {
-    position: relative;
-    z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
     padding: 2rem;
-    text-align: center;
-    animation: fadeInUp 0.6s ease-out;
+    animation: fadeInScale 0.8s ease-out;
 }
 
-/* Icon */
-.welcome-icon {
-    width: 110px;
-    height: 110px;
-    margin-bottom: 2rem;
-    animation: floatIcon 3s ease-in-out infinite, fadeInScale 0.5s ease-out;
-}
-
-@keyframes floatIcon {
-
-    0%,
-    100% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-8px);
-    }
-}
-
-@keyframes fadeInScale {
-    0% {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* Badge */
-.welcome-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 1.1rem;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(8px);
-    border-radius: 50px;
-    margin-bottom: 1.5rem;
-    border: 1px solid #e8eaed;
-    animation: fadeInUp 0.5s ease-out 0.1s both;
-}
-
-.welcome-badge-dot {
-    width: 7px;
-    height: 7px;
-    background: #1a73e8;
-    border-radius: 50%;
-    animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 0.5;
-        transform: scale(1.3);
-    }
-}
-
-.welcome-badge-text {
-    font-size: 0.7rem;
-    font-weight: 500;
-    font-family: 'Google Sans', 'Inter', sans-serif;
-    color: #5f6368;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-/* Title */
-.welcome-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #202124;
-    margin-bottom: 0.75rem;
-    line-height: 1.15;
-    animation: fadeInUp 0.5s ease-out 0.2s both;
-}
-
-@media (min-width: 768px) {
-    .welcome-title {
-        font-size: 3.5rem;
-    }
-}
-
-.welcome-title .accent {
-    color: #1a73e8;
-    position: relative;
-    display: inline-block;
-}
-
-.welcome-title .accent::after {
-    content: '';
-    position: absolute;
-    bottom: 4px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: #1a73e8;
-    border-radius: 3px;
-    transform: scaleX(0);
-    animation: underlineReveal 0.5s ease-out 0.5s forwards;
-}
-
-@keyframes underlineReveal {
-    to {
-        transform: scaleX(1);
-    }
-}
-
-/* Subtitle */
-.welcome-subtitle {
-    font-size: 1rem;
-    color: #5f6368;
-    letter-spacing: 3px;
-    margin-bottom: 2rem;
-    font-family: 'Google Sans', 'Inter', sans-serif;
-    font-weight: 400;
-    animation: fadeInUp 0.5s ease-out 0.3s both;
-}
-
-@media (min-width: 768px) {
-    .welcome-subtitle {
-        font-size: 1.1rem;
-    }
-}
-
-/* Divider */
-.welcome-divider {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    animation: fadeInUp 0.5s ease-out 0.4s both;
-}
-
-.welcome-divider-line {
-    width: 50px;
-    height: 1px;
-    background: #dadce0;
-}
-
-.welcome-divider-text {
-    font-size: 0.7rem;
-    color: #80868b;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-family: 'Google Sans', 'Inter', sans-serif;
+.welcome-logo {
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 2.5rem;
 }
 
 /* Loader */
 .welcome-loader {
-    width: 200px;
+    width: 160px;
     height: 2px;
-    background: #e8eaed;
+    background: var(--border);
     border-radius: 2px;
     overflow: hidden;
-    margin-bottom: 2rem;
-    animation: fadeInUp 0.5s ease-out 0.5s both;
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out 0.4s forwards;
 }
 
 .welcome-loader-bar {
     height: 100%;
     width: 0%;
-    background: #1a73e8;
+    background: var(--primary);
     border-radius: 2px;
-    animation: loading 3.5s ease-in-out forwards;
+    animation: loading 2s ease-in-out forwards;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes loading {
     0% {
         width: 0%;
     }
-
-    50% {
-        width: 70%;
-    }
-
     100% {
         width: 100%;
-    }
-}
-
-/* Tap */
-.welcome-tap {
-    font-size: 0.72rem;
-    color: #80868b;
-    font-family: 'Google Sans', 'Inter', sans-serif;
-    letter-spacing: 0.5px;
-    animation: fadeInUp 0.5s ease-out 0.6s both, bounce 2s ease-in-out infinite 0.8s;
-}
-
-@keyframes bounce {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(5px);
-    }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Hover */
-.welcome-page:hover .welcome-loader-bar {
-    animation-play-state: running;
-}
-
-/* Mobile */
-@media (max-width: 640px) {
-    .welcome-content {
-        padding: 1.5rem;
-    }
-
-    .welcome-icon {
-        width: 80px;
-        height: 80px;
-    }
-
-    .welcome-divider-line {
-        width: 30px;
-    }
-
-    .welcome-loader {
-        width: 150px;
     }
 }
