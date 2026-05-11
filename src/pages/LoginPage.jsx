@@ -3,6 +3,7 @@ import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
 import logo from '../assets/logo.jpg';
+import frontBg from '../assets/front.jpeg';
 import './LoginPage.css';
 
 export default function LoginPage() {
@@ -42,13 +43,24 @@ export default function LoginPage() {
 
     return (
         <div className="login-page">
+            {/* Blurred background image */}
+            <div
+                className="login-bg"
+                style={{ backgroundImage: `url(${frontBg})` }}
+            />
+            <div className="login-overlay" />
+
             <div className="login-card">
                 <div className="login-header">
                     <img src={logo} alt="Nethaji Transport Corporation Logo" className="login-logo" />
+                    <p className="login-brand-name">Nethaji Transport Corporation</p>
                 </div>
 
                 <form className="login-form" onSubmit={handleSubmit}>
                     <h2>{isSignup ? 'Create Account' : 'Welcome Back'}</h2>
+                    <p className="login-form-subtitle">
+                        {isSignup ? 'Sign up to get started' : 'Sign in to your account'}
+                    </p>
 
                     {error && (
                         <div className="login-error">

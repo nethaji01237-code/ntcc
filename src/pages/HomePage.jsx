@@ -190,7 +190,7 @@ export default function HomePage() {
                         <div className="stat-info">
                             <span className="stat-value">₹{totalPaid.toLocaleString('en-IN')}</span>
                             <span className="stat-label">Paid</span>
-                            <span className="stat-badge success">{paidCount} entries</span>
+                            <span className="stat-badge success"> {paidCount}</span>
                         </div>
                     </div>
                     <div className="stat-card stat-card-warning">
@@ -198,7 +198,7 @@ export default function HomePage() {
                         <div className="stat-info">
                             <span className="stat-value">₹{totalPending.toLocaleString('en-IN')}</span>
                             <span className="stat-label">Pending</span>
-                            <span className="stat-badge warning">{pendingCount} entries</span>
+                            <span className="stat-badge warning">  {pendingCount}</span>
                         </div>
                     </div>
                     <div className="stat-card stat-card-info">
