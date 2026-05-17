@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.jpg';
-import frontBg from '../assets/front.jpeg';
+import frontBg from '../assets/front.jpg';
 import './WelcomePage.css';
 
 export default function WelcomePage() {
@@ -25,7 +25,7 @@ export default function WelcomePage() {
                 <div className="welcome-card">
                     <img src={logo} alt="Nethaji Transport Corporation Logo" className="welcome-logo" />
                     <h1 className="welcome-title">Nethaji Transport Corporation</h1>
-                    <p className="welcome-tagline">Freight Management System</p>
+                    <p className="welcome-tagline">Management System</p>
                     <div className="welcome-loader">
                         <div className="welcome-loader-bar" />
                     </div>

@@ -3,7 +3,7 @@ import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
 import logo from '../assets/logo.jpg';
-import frontBg from '../assets/front.jpeg';
+import frontBg from '../assets/front.jpg';
 import './LoginPage.css';
 
 export default function LoginPage() {
